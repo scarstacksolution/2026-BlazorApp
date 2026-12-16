@@ -1,9 +1,1424 @@
-﻿@page "/"
+﻿
+@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Fitness Tracking | Healthcare & Wellness</PageTitle>
 
-<h2> This is an Azure Cloud Engineer Training </h2>
+<div class="fitness-app">
 
-<h1>Hello, Scarstack Solution Inc!</h1>
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-Welcome to the future.
+        :root {
+            --primary: #078775;
+            --primary-dark: #05685e;
+            --accent: #55d6b6;
+            --dark: #172f38;
+            --muted: #71828a;
+            --light: #f3f9f7;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .fitness-app {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            overflow: hidden;
+            background: white;
+        }
+
+        .container {
+            width: min(1160px, 90%);
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 3px 20px rgba(0,0,0,.05);
+        }
+
+        .nav {
+            min-height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 23px;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: var(--primary);
+            color: white;
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        .logo span:last-child {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links .nav-cta {
+            background: var(--primary);
+            color: white;
+            padding: 14px 21px;
+            border-radius: 8px;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 690px;
+            background:
+                linear-gradient(100deg,
+                rgba(5,42,43,.97),
+                rgba(5,75,67,.82)),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800')
+                center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 65px;
+            padding: 90px 0;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(42px, 5vw, 67px);
+            font-weight: 800;
+            line-height: 1.13;
+            margin: 25px 0;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            max-width: 550px;
+            color: #d4e5e2;
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 23px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-light {
+            color: white;
+            border: 1px solid rgba(255,255,255,.6);
+        }
+
+        .btn-light:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .hero-note {
+            margin-top: 45px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .hero-note-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.13);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            color: var(--accent);
+        }
+
+        .hero-note strong, .hero-note small {
+            display: block;
+        }
+
+        .hero-note small {
+            color: #c6d9d4;
+            margin-top: 5px;
+        }
+
+        /* DASHBOARD CARD */
+
+        .dashboard {
+            background: white;
+            color: var(--dark);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,.2);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+
+        .live {
+            color: var(--primary);
+        }
+
+        .dashboard-heart {
+            margin-top: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: #e5f7f2;
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            font-size: 29px;
+        }
+
+        .dashboard h3 {
+            margin-top: 20px;
+            font-size: 23px;
+        }
+
+        .dashboard > p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .metric {
+            margin-top: 25px;
+        }
+
+        .metric-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .metric-top span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .metric-top strong {
+            font-size: 16px;
+        }
+
+        .progress {
+            height: 8px;
+            background: #eaf0ee;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress div {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 20px;
+        }
+
+        .dashboard-footer {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid #edf1ef;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* HIGHLIGHTS */
+
+        .highlights {
+            padding: 40px 0;
+            background: white;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+        }
+
+        .highlight {
+            border-right: 1px solid #e5eeec;
+        }
+
+        .highlight:last-child {
+            border: none;
+        }
+
+        .highlight strong {
+            font-family: 'Manrope';
+            display: block;
+            font-size: 31px;
+            color: var(--primary);
+        }
+
+        .highlight span {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 690px;
+            margin: 0 auto 55px;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .section-heading h2,
+        .content h2 {
+            font-family: 'Manrope';
+            font-size: clamp(29px, 3.5vw, 41px);
+            line-height: 1.25;
+            margin: 17px 0;
+        }
+
+        .section-heading p,
+        .content > p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* HEALTHCARE INTRODUCTION */
+
+        .intro {
+            background: #f4faf8;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 75px;
+        }
+
+        .intro-image {
+            height: 440px;
+            border-radius: 20px;
+            background:
+                linear-gradient(0deg, rgba(0,40,35,.65), transparent),
+                url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1000')
+                center/cover;
+            display: flex;
+            align-items: end;
+            padding: 35px;
+            color: white;
+        }
+
+        .intro-image h3 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .intro-image p {
+            font-size: 13px;
+        }
+
+        .content-list {
+            margin-top: 30px;
+        }
+
+        .content-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 23px;
+        }
+
+        .check {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: #dff5ed;
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-weight: 800;
+        }
+
+        .content-item strong {
+            font-size: 14px;
+        }
+
+        .content-item p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+            line-height: 1.7;
+        }
+
+        /* WELLNESS SERVICES */
+
+        .services {
+            background: white;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            padding: 32px;
+            border: 1px solid #e8efed;
+            border-radius: 15px;
+            transition: .3s;
+            background: white;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(0,80,70,.08);
+            border-color: #a8ddd0;
+        }
+
+        .service-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #e6f7f2;
+            color: var(--primary);
+            font-size: 27px;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            margin: 23px 0 12px;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        /* WELLNESS COMMITMENT */
+
+        .wellness {
+            background: #f4faf8;
+        }
+
+        .wellness-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .wellness-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #e6efec;
+        }
+
+        .wellness-number {
+            color: var(--primary);
+            font-size: 32px;
+            font-weight: 800;
+            font-family: 'Manrope';
+        }
+
+        .wellness-card h3 {
+            margin: 20px 0 12px;
+            font-size: 18px;
+        }
+
+        .wellness-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: linear-gradient(110deg, #075b52, #0c9c82);
+            color: white;
+            padding: 75px 0;
+        }
+
+        .cta-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .cta h2 {
+            font-family: 'Manrope';
+            font-size: 34px;
+            max-width: 650px;
+            margin: 15px 0;
+        }
+
+        .cta p {
+            color: #d1ebe4;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .cta .section-label {
+            color: #86f0d8;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: #f4faf8;
+        }
+
+        .contact-box {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 55px;
+            background: white;
+            border-radius: 18px;
+            padding: 45px;
+            box-shadow: 0 10px 35px rgba(0,0,0,.04);
+        }
+
+        .contact-info h3, .contact-form h3 {
+            font-family: 'Manrope';
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info > p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 27px;
+        }
+
+        .contact-detail-icon {
+            background: #e6f7f2;
+            color: var(--primary);
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+        }
+
+        .contact-detail strong {
+            font-size: 13px;
+        }
+
+        .contact-detail p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form label {
+            font-size: 12px;
+            font-weight: 700;
+            margin: 14px 0 8px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce8e5;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(8,135,117,.1);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+        }
+
+        .submit {
+            margin-top: 20px;
+            font-family: inherit;
+            width: fit-content;
+        }
+
+        .message {
+            font-size: 13px;
+            color: var(--primary);
+            margin-top: 15px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #102b31;
+            color: white;
+            padding: 55px 0 20px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .footer .logo {
+            color: white;
+        }
+
+        .footer-description {
+            color: #a9c1bc;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #d5e6e1;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.12);
+            margin-top: 40px;
+            padding-top: 20px;
+            color: #91aaa5;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @@media(max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                max-width: 520px;
+            }
+
+            .intro-grid {
+                gap: 40px;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .wellness-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+        @@media(max-width: 650px) {
+            .nav {
+                min-height: 72px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 25px 5%;
+                flex-direction: column;
+                align-items: stretch;
+                box-shadow: 0 10px 20px rgba(0,0,0,.08);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 10px 0;
+            }
+
+            .nav-links .nav-cta {
+                text-align: center;
+            }
+
+            .hero-grid {
+                padding: 70px 0;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .dashboard {
+                padding: 23px;
+            }
+
+            .highlight-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px 10px;
+            }
+
+            .highlight:nth-child(2) {
+                border: none;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-image {
+                height: 340px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cta h2 {
+                font-size: 28px;
+            }
+
+            .contact-box {
+                grid-template-columns: 1fr;
+                padding: 25px;
+                gap: 35px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @@media(prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="container nav">
+
+            <a href="#home" class="logo">
+                <span class="logo-icon">✚</span>
+                Fitness<span>Tracking</span>
+            </a>
+
+            <button class="menu-btn"
+                    @onclick="ToggleMenu"
+                    aria-label="Toggle navigation"
+                    aria-expanded="@menuOpen">
+                ☰
+            </button>
+
+            <nav class="nav-links @(menuOpen ? "open" : "")">
+                <a href="#home" @onclick="CloseMenu">Home</a>
+                <a href="#introduction" @onclick="CloseMenu">Who We Are</a>
+                <a href="#services" @onclick="CloseMenu">Healthcare</a>
+                <a href="#wellness" @onclick="CloseMenu">Wellness</a>
+                <a href="#contact" @onclick="CloseMenu">Contact</a>
+                <a href="#contact" class="nav-cta" @onclick="CloseMenu">
+                    Get In Touch →
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+
+            <div>
+                <span class="eyebrow">
+                    HEALTHCARE • FITNESS • WELLNESS
+                </span>
+
+                <h1>
+                    Your Healthier Life
+                    Starts <span>Here.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Welcome to Euge Huge Fitness Tracking, where healthcare meets
+                    innovation. We are committed to helping individuals
+                    understand their health, improve physical fitness
+                    and embrace healthier lifestyles through wellness
+                    awareness and personalised health monitoring.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">
+                        Discover Our Approach →
+                    </a>
+
+                    <a href="#introduction" class="btn btn-light">
+                        Learn About Us
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <div class="hero-note-icon">♥</div>
+                    <div>
+                        <strong>Your wellbeing is our priority.</strong>
+                        <small>Building healthier habits for a better tomorrow.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard">
+
+                <div class="dashboard-header">
+                    <span>PERSONAL WELLNESS OVERVIEW</span>
+                    <span class="live">● DEMO</span>
+                </div>
+
+                <div class="dashboard-heart">♥</div>
+
+                <h3>Your Health Journey</h3>
+
+                <p>
+                    Every healthy decision brings you closer to your goals.
+                </p>
+
+                <div class="metric">
+                    <div class="metric-top">
+                        <span>Daily Movement</span>
+                        <strong>6,250 Steps</strong>
+                    </div>
+                    <div class="progress">
+                        <div style="width:65%"></div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-top">
+                        <span>Activity Goal</span>
+                        <strong>65%</strong>
+                    </div>
+                    <div class="progress">
+                        <div style="width:65%"></div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-top">
+                        <span>Weekly Wellness Goal</span>
+                        <strong>80%</strong>
+                    </div>
+                    <div class="progress">
+                        <div style="width:80%"></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-footer">
+                    Illustrative demonstration data. Not connected to medical devices.
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+
+    <section class="highlights">
+        <div class="container highlight-grid">
+
+            <div class="highlight">
+                <strong>24/7</strong>
+                <span>Wellness Awareness</span>
+            </div>
+
+            <div class="highlight">
+                <strong>360°</strong>
+                <span>Holistic Healthcare</span>
+            </div>
+
+            <div class="highlight">
+                <strong>100%</strong>
+                <span>Commitment to Wellbeing</span>
+            </div>
+
+            <div class="highlight">
+                <strong>ONE</strong>
+                <span>Goal: Better Health</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="section intro" id="introduction">
+        <div class="container intro-grid">
+
+            <div class="intro-image">
+                <div>
+                    <h3>Health is Your Greatest Asset.</h3>
+                    <p>Take charge of your health. Invest in your future.</p>
+                </div>
+            </div>
+
+            <div class="content">
+
+                <span class="section-label">WELCOME TO FITNESS TRACKING</span>
+
+                <h2>Transforming Healthcare Through Fitness and Wellness.</h2>
+
+                <p>
+                    Fitness Tracking is a health and wellness institution
+                    focused on promoting healthier lifestyles through
+                    physical activity, health awareness, fitness monitoring
+                    and preventive healthcare education.
+                </p>
+
+                <p style="margin-top:15px">
+                    We believe that good health is not simply the absence
+                    of illness. It is a continuous commitment to physical,
+                    mental and social wellbeing.
+                </p>
+
+                <div class="content-list">
+
+                    <div class="content-item">
+                        <span class="check">✓</span>
+                        <div>
+                            <strong>Individual Health Awareness</strong>
+                            <p>Helping individuals understand their wellness needs.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-item">
+                        <span class="check">✓</span>
+                        <div>
+                            <strong>Fitness and Physical Development</strong>
+                            <p>Encouraging consistent physical activity and healthy routines.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-item">
+                        <span class="check">✓</span>
+                        <div>
+                            <strong>Preventive Healthcare Education</strong>
+                            <p>Promoting informed lifestyle choices and preventive care.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="section services" id="services">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">OUR HEALTHCARE FOCUS</span>
+                <h2>Supporting Every Aspect of Your Wellbeing</h2>
+                <p>
+                    Our approach brings together fitness, health education
+                    and lifestyle awareness to encourage healthier living.
+                </p>
+            </div>
+
+            <div class="service-grid">
+
+                <article class="service-card">
+                    <div class="service-icon">♥</div>
+                    <h3>Health Monitoring</h3>
+                    <p>
+                        Track wellness indicators and maintain organised
+                        records to better understand your health journey.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🏃</div>
+                    <h3>Physical Fitness</h3>
+                    <p>
+                        Encourage physical activity, cardiovascular
+                        fitness, flexibility and strength development.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🥗</div>
+                    <h3>Nutrition Awareness</h3>
+                    <p>
+                        Promote balanced nutrition, healthy food choices,
+                        proper hydration and nutritional education.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <h3>Mental Wellness</h3>
+                    <p>
+                        Support positive mental wellbeing through stress
+                        management and healthy lifestyle habits.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🩺</div>
+                    <h3>Preventive Healthcare</h3>
+                    <p>
+                        Encourage routine health assessments, health
+                        education and proactive preventive care.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Fitness Progress</h3>
+                    <p>
+                        Encourage personal goal setting and consistent
+                        monitoring of physical activity and progress.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WELLNESS -->
+
+    <section class="section wellness" id="wellness">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">OUR WELLNESS PHILOSOPHY</span>
+                <h2>Healthy Living Is a Journey, Not a Destination.</h2>
+                <p>
+                    We believe sustainable health improvements come
+                    from consistent habits, knowledge and commitment.
+                </p>
+            </div>
+
+            <div class="wellness-grid">
+
+                <article class="wellness-card">
+                    <div class="wellness-number">01</div>
+                    <h3>Move More</h3>
+                    <p>
+                        Make physical activity part of everyday life.
+                        Walking, exercising and staying active can
+                        contribute to improved physical wellbeing.
+                    </p>
+                </article>
+
+                <article class="wellness-card">
+                    <div class="wellness-number">02</div>
+                    <h3>Eat Better</h3>
+                    <p>
+                        Develop healthy eating habits with balanced
+                        nutrition, adequate hydration and informed
+                        food choices.
+                    </p>
+                </article>
+
+                <article class="wellness-card">
+                    <div class="wellness-number">03</div>
+                    <h3>Live Better</h3>
+                    <p>
+                        Prioritise quality sleep, emotional wellbeing,
+                        stress management and regular preventive
+                        healthcare assessments.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+        <div class="container cta-content">
+
+            <div>
+                <span class="section-label">YOUR HEALTH MATTERS</span>
+
+                <h2>Take the First Step Towards a Healthier Tomorrow.</h2>
+
+                <p>
+                    Your wellbeing deserves attention. Make positive
+                    lifestyle choices and start your journey towards
+                    a healthier and more active life.
+                </p>
+            </div>
+
+            <a href="#contact" class="btn">
+                Contact Our Team →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section contact" id="contact">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">GET IN TOUCH</span>
+                <h2>We Would Love to Hear From You.</h2>
+                <p>
+                    Have questions about health, fitness or wellness?
+                    Send us an enquiry.
+                </p>
+            </div>
+
+            <div class="contact-box">
+
+                <div class="contact-info">
+
+                    <h3>Connect With Us</h3>
+
+                    <p>
+                        Our team welcomes your questions and enquiries.
+                        Get in touch to learn more about Fitness Tracking.
+                    </p>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">✉</div>
+                        <div>
+                            <strong>Email Address</strong>
+                            <p>info@fitnesstracking.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">☎</div>
+                        <div>
+                            <strong>Telephone</strong>
+                            <p>+60 XX-XXXX XXXX</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">⌖</div>
+                        <div>
+                            <strong>Location</strong>
+                            <p>Malaysia</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="contact-form">
+
+                    <h3>Send an Enquiry</h3>
+
+                    <label for="name">Full Name</label>
+                    <input id="name"
+                           @bind="visitorName"
+                           placeholder="Enter your full name" />
+
+                    <label for="email">Email Address</label>
+                    <input id="email"
+                           type="email"
+                           @bind="visitorEmail"
+                           placeholder="Enter your email address" />
+
+                    <label for="subject">Subject</label>
+                    <input id="subject"
+                           @bind="visitorSubject"
+                           placeholder="Enter enquiry subject" />
+
+                    <label for="message">Your Message</label>
+                    <textarea id="message"
+                              rows="5"
+                              @bind="visitorMessage"
+                              placeholder="Write your message here..."></textarea>
+
+                    <button class="btn btn-primary submit"
+                            type="button"
+                            @onclick="SubmitEnquiry">
+                        Submit Enquiry →
+                    </button>
+
+                    @if (!string.IsNullOrWhiteSpace(formMessage))
+                    {
+                        <p class="message" role="status">
+                            @formMessage
+                        </p>
+                    }
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-top">
+
+                <div>
+                    <a href="#home" class="logo">
+                        <span class="logo-icon">✚</span>
+                        Fitness<span>Tracking</span>
+                    </a>
+
+                    <p class="footer-description">
+                        Promoting healthier lifestyles through
+                        healthcare, fitness and wellness.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#introduction">Who We Are</a>
+                    <a href="#services">Healthcare</a>
+                    <a href="#wellness">Wellness</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © @DateTime.Now.Year Fitness Tracking. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+</div>
+
+@code {
+
+    private bool menuOpen = false;
+
+    private string visitorName = "";
+    private string visitorEmail = "";
+    private string visitorSubject = "";
+    private string visitorMessage = "";
+
+    private string formMessage = "";
+
+    private void ToggleMenu()
+    {
+        menuOpen = !menuOpen;
+    }
+
+    private void CloseMenu()
+    {
+        menuOpen = false;
+    }
+
+    private void SubmitEnquiry()
+    {
+        if (string.IsNullOrWhiteSpace(visitorName) ||
+            string.IsNullOrWhiteSpace(visitorEmail) ||
+            string.IsNullOrWhiteSpace(visitorSubject) ||
+            string.IsNullOrWhiteSpace(visitorMessage))
+        {
+            formMessage = "Please complete all fields before submitting.";
+            return;
+        }
+
+        if (!System.Text.RegularExpressions.Regex.IsMatch(
+            visitorEmail,
+            @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+        {
+            formMessage = "Please enter a valid email address.";
+            return;
+        }
+
+        formMessage = $"Thank you, {visitorName}. Your enquiry has been received in this demonstration.";
+
+        visitorName = "";
+        visitorEmail = "";
+        visitorSubject = "";
+        visitorMessage = "";
+    }
+
+}

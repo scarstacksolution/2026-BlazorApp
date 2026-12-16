@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/olu/Projects/scarstack Projects/2026_projects/BlazorApp/BlazorApp.csproj": {}
+    "/Users/okolocha/Desktop/Azure_Learning/DevOps/2026-BlazorApp-eugene/BlazorApp.csproj": {}
   },
   "projects": {
-    "/Users/olu/Projects/scarstack Projects/2026_projects/BlazorApp/BlazorApp.csproj": {
+    "/Users/okolocha/Desktop/Azure_Learning/DevOps/2026-BlazorApp-eugene/BlazorApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/olu/Projects/scarstack Projects/2026_projects/BlazorApp/BlazorApp.csproj",
+        "projectUniqueName": "/Users/okolocha/Desktop/Azure_Learning/DevOps/2026-BlazorApp-eugene/BlazorApp.csproj",
         "projectName": "BlazorApp",
-        "projectPath": "/Users/olu/Projects/scarstack Projects/2026_projects/BlazorApp/BlazorApp.csproj",
-        "packagesPath": "/Users/olu/.nuget/packages/",
-        "outputPath": "/Users/olu/Projects/scarstack Projects/2026_projects/BlazorApp/obj/",
+        "projectPath": "/Users/okolocha/Desktop/Azure_Learning/DevOps/2026-BlazorApp-eugene/BlazorApp.csproj",
+        "packagesPath": "/Users/okolocha/.nuget/packages/",
+        "outputPath": "/Users/okolocha/Desktop/Azure_Learning/DevOps/2026-BlazorApp-eugene/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/olu/.nuget/NuGet/NuGet.Config"
+          "/Users/okolocha/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -61,7 +61,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.302/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.428/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
